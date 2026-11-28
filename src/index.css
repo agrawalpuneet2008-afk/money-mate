@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-serif: 'Fraunces', Georgia, Cambria, serif;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF9F6;
+    color: #18181B;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .dark body {
+    background-color: #141413;
+    color: #F5F3EE;
+  }
+
+  .font-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+
+  .font-display {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile Editorial Paper Cards */
+.bento-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E6E4DD;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.06);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+}
+
+.bento-card:hover {
+  border-color: #D6D3CB;
+  box-shadow: 0 3px 10px rgba(24, 24, 27, 0.07);
+}
+
+.dark .bento-card {
+  background-color: #1C1B19;
+  border: 1px solid #2E2D2A;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.dark .bento-card:hover {
+  border-color: #3F3D38;
+}
+
+/* Subtle Architectural Grid Lines for Onboarding */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 27, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Classic Ruled Pocket-Ledger Paper & Accounting Margin Line */
+.kraft-ledger-bg {
+  background-color: #F5F2EB;
+  background-image:
+    linear-gradient(
+      to right,
+      transparent 0,
+      transparent 74px,
+      rgba(185, 28, 28, 0.14) 74px,
+      rgba(185, 28, 28, 0.14) 75px,
+      transparent 75px,
+      transparent 79px,
+      rgba(185, 28, 28, 0.1) 79px,
+      rgba(185, 28, 28, 0.1) 80px,
+      transparent 80px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgba(24, 24, 27, 0.055) 31px,
+      rgba(24, 24, 27, 0.055) 32px
+    );
+}
+
+/* Receipt-style dashed divider for expense ledgers */
+.receipt-divider {
+  border-top: 1px dashed #E6E4DD;
+}
+
+.dark .receipt-divider {
+  border-top: 1px dashed #2E2D2A;
+}
+
+/* Subtle alert pulse for exceeded daily limit */
+@keyframes crimsonBorderPulse {
+  0%, 100% {
+    border-color: #FECACA;
+  }
+  50% {
+    border-color: #B91C1C;
+  }
+}
+
+.animate-coral-border {
+  animation: crimsonBorderPulse 2.2s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D6D3CB;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #3F3D38;
+}
+
+/* Hide number input arrows for clean financial entry */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
